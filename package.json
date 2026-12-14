@@ -1,0 +1,48 @@
+{
+  "name": "world-hierarchy-atlas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An independent, evidence-labelled research companion to the 2023 World Hierarchy Pyramid source map.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "node scripts/serve-static.mjs out 3000",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test --trace off",
+    "validate:data": "tsx scripts/validate-data.ts",
+    "check:links": "tsx scripts/check-links.ts",
+    "check:internal-links": "node scripts/check-internal-links.mjs out",
+    "import:atlas-data": "tsx scripts/import-atlas-data.ts",
+    "export:pdf": "node scripts/export-pdfs.mjs",
+    "verify": "npm run validate:data && npm run typecheck && npm run lint && npm run test && npm run build && npm run check:internal-links && npm run test:e2e"
+  },
+  "dependencies": {
+    "@xyflow/react": "^13.1.0",
+    "fuse.js": "^7.5.0",
+    "lucide-react": "^1.91.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.63.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1",
+    "playwright-core": "^1.63.0",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20.9"
+  }
+}

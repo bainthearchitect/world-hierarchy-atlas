@@ -1,0 +1,6 @@
+{
+  "generatedAt": null,
+  "sourceFile": null,
+  "note": "Populated by `npm run import:atlas-data` from data/source/atlas-data.json. Empty until the poster label list is supplied.",
+  "labels": []
+}

@@ -1,0 +1,312 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   Design tokens
+   Dark charcoal ground, warm gold accents, parchment reading panels.
+   Evidence colours switch to darker variants on parchment and in print
+   so every combination meets WCAG AA.
+------------------------------------------------------------------- */
+:root {
+  --bg: #12110f;
+  --surface: #1b1916;
+  --surface-2: #24211d;
+  --border: #3a342b;
+  --border-strong: #574d3f;
+  --text: #ece6da;
+  --muted: #c2b9a8;
+  --faint: #a1978a;
+  --gold: #d4af5a;
+  --gold-strong: #e6c574;
+  --parchment: #f3ebd9;
+  --parchment-2: #e9dfc8;
+  --ink: #2a241c;
+  --ink-muted: #54493a;
+  --ink-gold: #7a5a12;
+
+  --ev-documented: #5fbf8a;
+  --ev-interpretive: #6fa8e8;
+  --ev-unverified: #e0a43a;
+  --ev-disputed: #ee7a72;
+  --ev-unresolved: #b4a7e0;
+
+  --tier-bronze: #b0794a;
+  --tier-silver: #b8bcc4;
+  --tier-gold: #d4af5a;
+  --tier-tektite: #6e8f7c;
+  --tier-aether: #a9b8e0;
+}
+
+.parchment {
+  --ev-documented: #23683f;
+  --ev-interpretive: #1f5b9e;
+  --ev-unverified: #7f5300;
+  --ev-disputed: #a3302a;
+  --ev-unresolved: #5b4a99;
+  --tier-bronze: #7d4a1f;
+  --tier-silver: #4f5560;
+  --tier-gold: #7a5a12;
+  --tier-tektite: #2f5a42;
+  --tier-aether: #3b4f86;
+  background: var(--parchment);
+  color: var(--ink);
+}
+
+/* Light "paper" theme used by the print views on screen (mirrors the print palette). */
+.paper {
+  --bg: #fbf8f1;
+  --surface: #ffffff;
+  --surface-2: #f6f0e3;
+  --border: #d9cfbd;
+  --border-strong: #b9ab92;
+  --text: #1d1913;
+  --muted: #3f362a;
+  --faint: #5b5040;
+  --gold: #7a5a12;
+  --gold-strong: #6a4d0c;
+  --ev-documented: #23683f;
+  --ev-interpretive: #1f5b9e;
+  --ev-unverified: #7f5300;
+  --ev-disputed: #a3302a;
+  --ev-unresolved: #5b4a99;
+  --tier-bronze: #7d4a1f;
+  --tier-silver: #4f5560;
+  --tier-gold: #7a5a12;
+  --tier-tektite: #2f5a42;
+  --tier-aether: #3b4f86;
+  background: var(--bg);
+  color: var(--text);
+  color-scheme: light;
+}
+.paper .parchment {
+  background: #f7f1e4;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-gold: var(--gold);
+  --color-gold-strong: var(--gold-strong);
+  --color-parchment: var(--parchment);
+  --color-parchment-2: var(--parchment-2);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-gold: var(--ink-gold);
+  --color-ev-documented: var(--ev-documented);
+  --color-ev-interpretive: var(--ev-interpretive);
+  --color-ev-unverified: var(--ev-unverified);
+  --color-ev-disputed: var(--ev-disputed);
+  --color-ev-unresolved: var(--ev-unresolved);
+  --color-tier-bronze: var(--tier-bronze);
+  --color-tier-silver: var(--tier-silver);
+  --color-tier-gold: var(--tier-gold);
+  --color-tier-tektite: var(--tier-tektite);
+  --color-tier-aether: var(--tier-aether);
+
+  --font-display: var(--font-cormorant), 'Iowan Old Style', Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+@layer base {
+html {
+  background: var(--bg);
+  color: var(--text);
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  line-height: 1.15;
+  font-variant-numeric: lining-nums;
+}
+
+a {
+  text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-strong);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.parchment :focus-visible {
+  outline-color: var(--ink-gold);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--gold) 40%, transparent);
+}
+
+}
+
+@layer components {
+/* Reading prose */
+.prose-atlas {
+  max-width: 72ch;
+  font-size: 1.0625rem;
+}
+.prose-atlas p + p {
+  margin-top: 0.9em;
+}
+.prose-atlas a {
+  text-decoration: underline;
+}
+
+sup.cite a {
+  font-family: var(--font-mono);
+  font-size: 0.72em;
+  text-decoration: none;
+  padding: 0 0.12em;
+  color: var(--gold-strong);
+}
+.parchment sup.cite a {
+  color: var(--ink-gold);
+}
+sup.cite a:hover {
+  text-decoration: underline;
+}
+
+/* Footnote target highlight */
+:target {
+  animation: target-flash 1.6s ease-out 1;
+}
+@keyframes target-flash {
+  from {
+    background: color-mix(in srgb, var(--gold) 35%, transparent);
+  }
+  to {
+    background: transparent;
+  }
+}
+
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--gold);
+  color: #12110f;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.25rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* React Flow theming */
+.react-flow {
+  --xy-background-color: var(--bg);
+  --xy-minimap-background-color: var(--surface);
+  --xy-controls-button-background-color: var(--surface-2);
+  --xy-controls-button-background-color-hover: var(--border);
+  --xy-controls-button-color: var(--text);
+  --xy-controls-button-border-color: var(--border);
+  --xy-edge-label-background-color: var(--surface-2);
+  --xy-edge-label-color: var(--text);
+}
+.react-flow__attribution {
+  background: transparent !important;
+}
+.react-flow__attribution a {
+  color: var(--faint) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Print
+------------------------------------------------------------------- */
+@page {
+  size: A4;
+  margin: 18mm 16mm 20mm;
+}
+
+@media print {
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #ffffff;
+    --border: #c9bfae;
+    --text: #1d1913;
+    --muted: #3f362a;
+    --faint: #54493a;
+    --gold: #7a5a12;
+    --gold-strong: #7a5a12;
+    --ev-documented: #23683f;
+    --ev-interpretive: #1f5b9e;
+    --ev-unverified: #7f5300;
+    --ev-disputed: #a3302a;
+    --ev-unresolved: #5b4a99;
+  }
+  html {
+    color-scheme: light !important;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #1d1913 !important;
+    font-size: 10.5pt;
+  }
+  .no-print,
+  .skip-link {
+    display: none !important;
+  }
+  .parchment,
+  .paper {
+    background: #fff !important;
+  }
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+  .print-url::after {
+    content: ' <' attr(href) '>';
+    font-size: 8.5pt;
+    word-break: break-all;
+  }
+  .break-before {
+    break-before: page;
+  }
+  .avoid-break {
+    break-inside: avoid;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  :target {
+    animation: none;
+  }
+}

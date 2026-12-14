@@ -1,0 +1,12 @@
+{
+  "_comment": "Synthetic fixture for importer tests. It is NOT the poster label list and must not be imported into the dataset.",
+  "tiers": {
+    "Silver: Secret Societies & Think Tanks": {
+      "Secret societies": ["Freemasonry", "Skull & Bones", "Example Unmatched Society"],
+      "Think tanks": [{ "label": "Council on Foreign Relations" }, { "name": "CFR" }]
+    },
+    "Gold: Priesthoods & Bloodlines": [{ "label": "Pindar", "color": "#aa8833" }, { "label": "Trilateral Commission" }],
+    "Aether": { "items": ["Seraphim", "Seraphim"] }
+  },
+  "misc": [{ "title": "Unplaced Example Label", "url": "https://example.org" }]
+}

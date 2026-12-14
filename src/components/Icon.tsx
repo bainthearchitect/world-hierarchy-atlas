@@ -1,0 +1,55 @@
+import {
+  BadgeCheck,
+  BookOpen,
+  Brain,
+  Church,
+  CircleDashed,
+  CircleHelp,
+  Coins,
+  Crown,
+  Factory,
+  Feather,
+  Infinity as InfinityIcon,
+  KeyRound,
+  Landmark,
+  Orbit,
+  Scale,
+  ScrollText,
+  Shield,
+  Star,
+  Sun,
+  TriangleAlert,
+  Tv,
+  Users,
+  type LucideIcon,
+} from 'lucide-react';
+
+const ICONS: Record<string, LucideIcon> = {
+  BadgeCheck,
+  BookOpen,
+  Brain,
+  Church,
+  CircleDashed,
+  CircleHelp,
+  Coins,
+  Crown,
+  Factory,
+  Feather,
+  Infinity: InfinityIcon,
+  KeyRound,
+  Landmark,
+  Orbit,
+  Scale,
+  ScrollText,
+  Shield,
+  Star,
+  Sun,
+  TriangleAlert,
+  Tv,
+  Users,
+};
+
+export function Icon({ name, className, size = 16 }: { name: string; className?: string; size?: number }) {
+  const C = ICONS[name] ?? CircleHelp;
+  return <C aria-hidden="true" className={className} size={size} />;
+}
